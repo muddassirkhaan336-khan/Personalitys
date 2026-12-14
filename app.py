@@ -1,152 +1,221 @@
-import streamlit as st
-import pandas as pd
-import plotly.graph_objects as go
-from sklearn.ensemble import RandomForestClassifier
-
 # ==================================
-# PAGE CONFIG
-# ==================================
-
-st.set_page_config(
-    page_title="MindScope AI",
-    page_icon="🧠",
-    layout="wide"
-)
-
-# ==================================
-# CUSTOM DESIGN
+# ASSESSMENT HEADER
 # ==================================
 
 st.markdown("""
-<style>
-
-.stApp{
-background: linear-gradient(135deg,#0f172a,#111827);
-color:white;
-}
-
-.card{
-background:#1e293b;
-padding:20px;
+<div style="
+background: linear-gradient(135deg,#4f46e5,#7c3aed);
+padding:35px;
 border-radius:20px;
-border:1px solid #334155;
-}
-
-.big-title{
-font-size:55px;
-font-weight:800;
 text-align:center;
-color:#60a5fa;
-}
+margin-bottom:20px;
+">
+<h1 style="color:white;">
+🧠 Personality DNA Assessment
+</h1>
 
-.subtitle{
-text-align:center;
-font-size:20px;
-color:#cbd5e1;
-}
+<p style="color:white;font-size:18px;">
+Complete all sections to unlock your AI Personality Profile
+</p>
 
-.badge{
-background:#16a34a;
-padding:10px;
-border-radius:15px;
-text-align:center;
-font-size:24px;
-font-weight:bold;
-}
-
-</style>
+</div>
 """, unsafe_allow_html=True)
 
 # ==================================
-# MODEL TRAINING
+# TABS
 # ==================================
 
-X = pd.DataFrame({
-    'Exercise':[1,2,3,4,5,4,3,2],
-    'Reading':[5,4,3,2,1,5,4,3],
-    'Socializing':[1,2,3,4,5,4,5,3],
-    'Leadership':[2,3,4,5,5,4,3,2],
-    'Planning':[5,5,4,3,2,5,4,5],
-    'RiskTaking':[1,2,3,4,5,3,4,2],
-    'Creativity':[3,4,5,5,4,5,3,4],
-    'Confidence':[2,3,4,5,5,4,5,3],
-    'Teamwork':[3,3,4,5,5,4,5,4],
-    'StressHandling':[2,3,4,4,5,4,4,3],
-    'Communication':[2,3,4,5,5,4,5,3],
-    'Empathy':[5,4,4,3,2,4,3,5],
-    'Adaptability':[2,3,4,5,5,4,5,3],
-    'DecisionMaking':[2,3,4,5,5,4,5,3],
-    'GoalSetting':[5,5,4,3,2,5,4,5]
-})
+tab1, tab2, tab3, tab4 = st.tabs([
+    "👥 Social Intelligence",
+    "🧠 Personality",
+    "🚀 Leadership",
+    "🎯 Goals & Lifestyle"
+])
 
-y = [
-    "Strategic Thinker",
-    "Strategic Thinker",
-    "Balanced Personality",
-    "Natural Leader",
-    "Social Connector",
-    "Natural Leader",
-    "Creative Innovator",
-    "Balanced Personality"
-]
+# ==================================
+# TAB 1
+# ==================================
 
-model = RandomForestClassifier(
-    n_estimators=100,
-    random_state=42
+with tab1:
+
+    st.subheader("Social Intelligence Assessment")
+
+    socializing = st.slider(
+        "I enjoy meeting new people",
+        1,5,3
+    )
+
+    communication = st.slider(
+        "I communicate confidently",
+        1,5,3
+    )
+
+    empathy = st.slider(
+        "I understand other people's emotions",
+        1,5,3
+    )
+
+    teamwork = st.slider(
+        "I enjoy teamwork and collaboration",
+        1,5,3
+    )
+
+# ==================================
+# TAB 2
+# ==================================
+
+with tab2:
+
+    st.subheader("Personality & Creativity")
+
+    reading = st.slider(
+        "I frequently read books or articles",
+        1,5,3
+    )
+
+    creativity = st.slider(
+        "I often generate new ideas",
+        1,5,3
+    )
+
+    adaptability = st.slider(
+        "I adapt easily to change",
+        1,5,3
+    )
+
+    stress = st.slider(
+        "I stay calm under pressure",
+        1,5,3
+    )
+
+# ==================================
+# TAB 3
+# ==================================
+
+with tab3:
+
+    st.subheader("Leadership Assessment")
+
+    leadership = st.slider(
+        "I like leading others",
+        1,5,3
+    )
+
+    confidence = st.slider(
+        "I feel confident making decisions",
+        1,5,3
+    )
+
+    decision = st.slider(
+        "I take responsibility for difficult decisions",
+        1,5,3
+    )
+
+    risk = st.slider(
+        "I am comfortable taking calculated risks",
+        1,5,3
+    )
+
+# ==================================
+# TAB 4
+# ==================================
+
+with tab4:
+
+    st.subheader("Goals & Lifestyle")
+
+    exercise = st.slider(
+        "I maintain healthy habits",
+        1,5,3
+    )
+
+    planning = st.slider(
+        "I plan tasks before starting",
+        1,5,3
+    )
+
+    goal = st.slider(
+        "I set long-term goals",
+        1,5,3
+    )
+
+    st.success(
+        "✅ Assessment Completed"
+    )
+
+# ==================================
+# PROGRESS
+# ==================================
+
+progress_score = (
+    socializing +
+    communication +
+    empathy +
+    teamwork +
+    reading +
+    creativity +
+    adaptability +
+    stress +
+    leadership +
+    confidence +
+    decision +
+    risk +
+    exercise +
+    planning +
+    goal
 )
 
-model.fit(X,y)
+progress_percent = int((progress_score / 75) * 100)
+
+st.markdown("### 📊 Assessment Completion")
+
+st.progress(progress_percent)
+
+st.write(f"Completion Score: {progress_percent}%")
 
 # ==================================
-# HEADER
+# ANALYSE BUTTON
 # ==================================
 
-st.markdown("""
-<div class='big-title'>
-🧠 MindScope AI
-</div>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<div class='subtitle'>
-AI Powered Personality Intelligence Platform
-</div>
-""", unsafe_allow_html=True)
-
-st.divider()
+analyse = st.button(
+    "🚀 Generate Personality DNA"
+)
 
 # ==================================
-# SIDEBAR
+# PREDICTION
 # ==================================
 
-st.sidebar.title("📋 Assessment")
+if analyse:
 
-exercise = st.sidebar.slider("Exercise",1,5,3)
-reading = st.sidebar.slider("Reading",1,5,3)
-socializing = st.sidebar.slider("Socializing",1,5,3)
-leadership = st.sidebar.slider("Leadership",1,5,3)
-planning = st.sidebar.slider("Planning",1,5,3)
-risk = st.sidebar.slider("Risk Taking",1,5,3)
-creativity = st.sidebar.slider("Creativity",1,5,3)
-confidence = st.sidebar.slider("Confidence",1,5,3)
-teamwork = st.sidebar.slider("Teamwork",1,5,3)
-stress = st.sidebar.slider("Stress Handling",1,5,3)
-communication = st.sidebar.slider("Communication",1,5,3)
-empathy = st.sidebar.slider("Empathy",1,5,3)
-adaptability = st.sidebar.slider("Adaptability",1,5,3)
-decision = st.sidebar.slider("Decision Making",1,5,3)
-goal = st.sidebar.slider("Goal Setting",1,5,3)
+    with st.spinner("🧠 Analysing Behaviour Patterns..."):
+        import time
+        time.sleep(1)
 
-if st.sidebar.button("🚀 Analyse Personality"):
+    with st.spinner("📊 Calculating Personality DNA..."):
+        time.sleep(1)
 
-    data = pd.DataFrame([[
-        exercise,reading,socializing,leadership,
-        planning,risk,creativity,confidence,
-        teamwork,stress,communication,empathy,
-        adaptability,decision,goal
+    with st.spinner("🎯 Building Intelligence Report..."):
+        time.sleep(1)
+
+    input_data = pd.DataFrame([[
+        exercise,
+        reading,
+        socializing,
+        leadership,
+        planning,
+        risk,
+        creativity,
+        confidence,
+        teamwork,
+        stress,
+        communication,
+        empathy,
+        adaptability,
+        decision,
+        goal
     ]], columns=X.columns)
 
-    personality = model.predict(data)[0]
+    prediction = model.predict(input_data)[0]
 
     avatars = {
         "Natural Leader":"🦸",
@@ -156,103 +225,24 @@ if st.sidebar.button("🚀 Analyse Personality"):
         "Balanced Personality":"⚖️"
     }
 
-    avatar = avatars.get(personality,"🧠")
-
-    st.markdown(f"# {avatar}")
+    avatar = avatars.get(prediction,"🧠")
 
     st.markdown(f"""
-    <div class='badge'>
-    {personality}
+    <div style="
+    background:#1e293b;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    ">
+        <h1 style="font-size:100px;">
+        {avatar}
+        </h1>
+
+        <h2 style="color:#60a5fa;">
+        {prediction}
+        </h2>
+
     </div>
     """, unsafe_allow_html=True)
 
-    st.divider()
-
-    leadership_score = leadership*20
-    creativity_score = creativity*20
-    confidence_score = confidence*20
-    communication_score = communication*20
-    empathy_score = empathy*20
-    discipline_score = planning*20
-
-    metrics = {
-        "Leadership":leadership_score,
-        "Creativity":creativity_score,
-        "Confidence":confidence_score,
-        "Communication":communication_score,
-        "Empathy":empathy_score,
-        "Discipline":discipline_score
-    }
-
-    # RADAR CHART
-
-    fig = go.Figure()
-
-    fig.add_trace(go.Scatterpolar(
-        r=list(metrics.values()),
-        theta=list(metrics.keys()),
-        fill='toself',
-        name='Profile'
-    ))
-
-    fig.update_layout(
-        polar=dict(radialaxis=dict(visible=True, range=[0,100])),
-        showlegend=False,
-        template="plotly_dark",
-        height=500
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-    st.subheader("📊 Personality DNA")
-
-    for k,v in metrics.items():
-        st.write(f"**{k}**")
-        st.progress(v)
-
-    st.divider()
-
-    st.subheader("🏆 Strength Analysis")
-
-    for k,v in metrics.items():
-        if v >= 80:
-            st.success(f"Strong {k}")
-
-    st.divider()
-
-    st.subheader("💼 Career Match Score")
-
-    careers = {
-        "Software Engineer":95,
-        "Data Scientist":92,
-        "Business Analyst":88,
-        "Project Manager":85,
-        "Researcher":80
-    }
-
-    for c,s in careers.items():
-        st.write(f"**{c}**")
-        st.progress(s)
-
-    st.divider()
-
-    st.subheader("🎯 AI Insights")
-
-    st.info(f"""
-    Your profile indicates traits of a
-    **{personality}**.
-
-    You demonstrate strong problem-solving,
-    planning and behavioural intelligence.
-
-    Recommended focus areas:
-    • Leadership Development
-    • Strategic Thinking
-    • Communication Growth
-
-    Overall Potential Score: **{round(sum(metrics.values())/len(metrics),1)}%**
-    """)
-
-else:
-
-    st.info("👈 Complete the assessment and click Analyse Personality")
+    st.balloons()
