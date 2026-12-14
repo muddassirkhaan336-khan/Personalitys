@@ -1,5 +1,10 @@
 import streamlit as st
+import joblib
 
-st.title("✅ App Running")
+st.title("Model Test")
 
-st.write("Deployment successful")
+try:
+    model = joblib.load("personality_model.pkl")
+    st.success("Model loaded successfully")
+except Exception as e:
+    st.error(str(e))
