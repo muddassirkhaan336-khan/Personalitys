@@ -1,22 +1,65 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
-
+import plotly.graph_objects as go
 from sklearn.ensemble import RandomForestClassifier
 
-# ==========================================
+# ==================================
 # PAGE CONFIG
-# ==========================================
+# ==================================
 
 st.set_page_config(
-    page_title="AI Personality Analysis System",
+    page_title="MindScope AI",
     page_icon="🧠",
     layout="wide"
 )
 
-# ==========================================
-# TRAIN MODEL INSIDE APP
-# ==========================================
+# ==================================
+# CUSTOM DESIGN
+# ==================================
+
+st.markdown("""
+<style>
+
+.stApp{
+background: linear-gradient(135deg,#0f172a,#111827);
+color:white;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:20px;
+border:1px solid #334155;
+}
+
+.big-title{
+font-size:55px;
+font-weight:800;
+text-align:center;
+color:#60a5fa;
+}
+
+.subtitle{
+text-align:center;
+font-size:20px;
+color:#cbd5e1;
+}
+
+.badge{
+background:#16a34a;
+padding:10px;
+border-radius:15px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# ==================================
+# MODEL TRAINING
+# ==================================
 
 X = pd.DataFrame({
     'Exercise':[1,2,3,4,5,4,3,2],
@@ -52,71 +95,31 @@ model = RandomForestClassifier(
     random_state=42
 )
 
-model.fit(X, y)
+model.fit(X,y)
 
-# ==========================================
-# STYLING
-# ==========================================
+# ==================================
+# HEADER
+# ==================================
 
 st.markdown("""
-<style>
-
-.main {
-background-color:#f5f7fa;
-}
-
-.title {
-text-align:center;
-font-size:48px;
-font-weight:bold;
-color:#1f4e79;
-}
-
-.subtitle {
-text-align:center;
-font-size:18px;
-color:gray;
-}
-
-.result-box {
-background:#e8f5e9;
-padding:20px;
-border-left:8px solid #4CAF50;
-border-radius:15px;
-}
-
-</style>
+<div class='big-title'>
+🧠 MindScope AI
+</div>
 """, unsafe_allow_html=True)
 
-# ==========================================
-# HEADER
-# ==========================================
-
-st.markdown(
-"""
-<div class='title'>
-🧠 AI Personality Analysis System
-</div>
-""",
-unsafe_allow_html=True
-)
-
-st.markdown(
-"""
+st.markdown("""
 <div class='subtitle'>
-Behaviour • Personality • Career Insights
+AI Powered Personality Intelligence Platform
 </div>
-""",
-unsafe_allow_html=True
-)
+""", unsafe_allow_html=True)
 
 st.divider()
 
-# ==========================================
+# ==================================
 # SIDEBAR
-# ==========================================
+# ==================================
 
-st.sidebar.header("📋 Personality Assessment")
+st.sidebar.title("📋 Assessment")
 
 exercise = st.sidebar.slider("Exercise",1,5,3)
 reading = st.sidebar.slider("Reading",1,5,3)
@@ -134,156 +137,122 @@ adaptability = st.sidebar.slider("Adaptability",1,5,3)
 decision = st.sidebar.slider("Decision Making",1,5,3)
 goal = st.sidebar.slider("Goal Setting",1,5,3)
 
-analyse = st.sidebar.button("🚀 Analyse Personality")
+if st.sidebar.button("🚀 Analyse Personality"):
 
-if analyse:
-
-    input_data = pd.DataFrame([[
-        exercise,
-        reading,
-        socializing,
-        leadership,
-        planning,
-        risk,
-        creativity,
-        confidence,
-        teamwork,
-        stress,
-        communication,
-        empathy,
-        adaptability,
-        decision,
-        goal
+    data = pd.DataFrame([[
+        exercise,reading,socializing,leadership,
+        planning,risk,creativity,confidence,
+        teamwork,stress,communication,empathy,
+        adaptability,decision,goal
     ]], columns=X.columns)
 
-    prediction = model.predict(input_data)[0]
+    personality = model.predict(data)[0]
 
-    leadership_score = leadership * 20
-    creativity_score = creativity * 20
-    confidence_score = confidence * 20
-    communication_score = communication * 20
-    discipline_score = planning * 20
-    teamwork_score = teamwork * 20
-    empathy_score = empathy * 20
+    avatars = {
+        "Natural Leader":"🦸",
+        "Creative Innovator":"🎨",
+        "Strategic Thinker":"🧠",
+        "Social Connector":"🤝",
+        "Balanced Personality":"⚖️"
+    }
 
-    col1,col2,col3,col4 = st.columns(4)
+    avatar = avatars.get(personality,"🧠")
 
-    col1.metric("Leadership",f"{leadership_score}%")
-    col2.metric("Creativity",f"{creativity_score}%")
-    col3.metric("Confidence",f"{confidence_score}%")
-    col4.metric("Discipline",f"{discipline_score}%")
+    st.markdown(f"# {avatar}")
 
-    st.divider()
-
-    left,right = st.columns([1,1])
-
-    with left:
-
-        st.markdown(
-        f"""
-        <div class="result-box">
-        <h2>Predicted Personality</h2>
-        <h1>{prediction}</h1>
-        </div>
-        """,
-        unsafe_allow_html=True
-        )
-
-    with right:
-
-        st.subheader("📊 Personality Scores")
-
-        st.write("Leadership")
-        st.progress(leadership_score)
-
-        st.write("Creativity")
-        st.progress(creativity_score)
-
-        st.write("Confidence")
-        st.progress(confidence_score)
-
-        st.write("Communication")
-        st.progress(communication_score)
-
-        st.write("Discipline")
-        st.progress(discipline_score)
+    st.markdown(f"""
+    <div class='badge'>
+    {personality}
+    </div>
+    """, unsafe_allow_html=True)
 
     st.divider()
 
-    st.subheader("✅ Strengths")
+    leadership_score = leadership*20
+    creativity_score = creativity*20
+    confidence_score = confidence*20
+    communication_score = communication*20
+    empathy_score = empathy*20
+    discipline_score = planning*20
 
-    strengths = []
+    metrics = {
+        "Leadership":leadership_score,
+        "Creativity":creativity_score,
+        "Confidence":confidence_score,
+        "Communication":communication_score,
+        "Empathy":empathy_score,
+        "Discipline":discipline_score
+    }
 
-    if leadership >= 4:
-        strengths.append("Leadership")
+    # RADAR CHART
 
-    if creativity >= 4:
-        strengths.append("Creativity")
+    fig = go.Figure()
 
-    if teamwork >= 4:
-        strengths.append("Teamwork")
+    fig.add_trace(go.Scatterpolar(
+        r=list(metrics.values()),
+        theta=list(metrics.keys()),
+        fill='toself',
+        name='Profile'
+    ))
 
-    if planning >= 4:
-        strengths.append("Strategic Planning")
+    fig.update_layout(
+        polar=dict(radialaxis=dict(visible=True, range=[0,100])),
+        showlegend=False,
+        template="plotly_dark",
+        height=500
+    )
 
-    if empathy >= 4:
-        strengths.append("Empathy")
+    st.plotly_chart(fig, use_container_width=True)
 
-    for strength in strengths:
-        st.success(strength)
+    st.subheader("📊 Personality DNA")
+
+    for k,v in metrics.items():
+        st.write(f"**{k}**")
+        st.progress(v)
 
     st.divider()
 
-    if prediction == "Natural Leader":
+    st.subheader("🏆 Strength Analysis")
 
-        careers = [
-            "Project Manager",
-            "Team Lead",
-            "Business Manager"
-        ]
+    for k,v in metrics.items():
+        if v >= 80:
+            st.success(f"Strong {k}")
 
-    elif prediction == "Creative Innovator":
+    st.divider()
 
-        careers = [
-            "Graphic Designer",
-            "Content Creator",
-            "UX Designer"
-        ]
+    st.subheader("💼 Career Match Score")
 
-    elif prediction == "Social Connector":
+    careers = {
+        "Software Engineer":95,
+        "Data Scientist":92,
+        "Business Analyst":88,
+        "Project Manager":85,
+        "Researcher":80
+    }
 
-        careers = [
-            "Marketing Specialist",
-            "Sales Manager",
-            "HR Specialist"
-        ]
+    for c,s in careers.items():
+        st.write(f"**{c}**")
+        st.progress(s)
 
-    elif prediction == "Strategic Thinker":
+    st.divider()
 
-        careers = [
-            "Software Engineer",
-            "Data Scientist",
-            "Business Analyst"
-        ]
+    st.subheader("🎯 AI Insights")
 
-    else:
+    st.info(f"""
+    Your profile indicates traits of a
+    **{personality}**.
 
-        careers = [
-            "Coordinator",
-            "Administrator",
-            "Operations Officer"
-        ]
+    You demonstrate strong problem-solving,
+    planning and behavioural intelligence.
 
-    st.subheader("💼 Recommended Careers")
+    Recommended focus areas:
+    • Leadership Development
+    • Strategic Thinking
+    • Communication Growth
 
-    c1,c2,c3 = st.columns(3)
-
-    c1.success(careers[0])
-    c2.success(careers[1])
-    c3.success(careers[2])
+    Overall Potential Score: **{round(sum(metrics.values())/len(metrics),1)}%**
+    """)
 
 else:
 
-    st.info(
-        "👈 Complete the questionnaire in the sidebar and click Analyse Personality."
-    )
+    st.info("👈 Complete the assessment and click Analyse Personality")
