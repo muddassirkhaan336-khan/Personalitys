@@ -1,8 +1,7 @@
 import streamlit as st
-import os
+import sklearn
 
-st.title("Debug App")
+st.title("Debug")
 
-st.write("Files in Repository:")
-
-st.write(os.listdir())
+st.write("Scikit-Learn Version:")
+st.write(sklearn.__version__)
