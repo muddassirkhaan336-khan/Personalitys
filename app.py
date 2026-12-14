@@ -1,7 +1,5 @@
 import streamlit as st
-import sklearn
 
-st.title("Debug")
+st.title("✅ App Running")
 
-st.write("Scikit-Learn Version:")
-st.write(sklearn.__version__)
+st.write("Deployment successful")
